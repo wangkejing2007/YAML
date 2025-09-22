@@ -1,0 +1,32 @@
+openapi: 3.1.0
+info:
+  title: 簡單下拉選單
+  version: 1.0.0
+servers:
+  - url: https://example.com   # 測試用
+paths:
+  /choose:
+    post:
+      operationId: chooseOption
+      summary: 使用者選擇 A 或 B
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                選項:
+                  type: string
+                  description: 請選擇...
+                  enum: [單一選擇題, 填充題]
+      responses:
+        "200":
+          description: 成功回覆選擇
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  回覆:
+                    type: string
